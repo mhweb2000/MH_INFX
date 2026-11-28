@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b09">
+<title>MH INFX</title>
+<style>
+:root{--bg:#070b09;--panel:#0d1510;--panel2:#101c14;--line:#263b2b;--green:#8cff75;--mint:#c6ffba;--muted:#829487;--text:#e9f4e9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#193321 0%,#0a110c 42%,#050806 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(#5bff7220 1px,transparent 1px),linear-gradient(90deg,#5bff7220 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(transparent 50%,#8cff7507 50%);background-size:100% 4px;opacity:.2}
+header{height:78px;padding:0 clamp(16px,4vw,42px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #25392a;background:#080e0be8;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--mint);font-weight:900;letter-spacing:2px;font-size:19px}
+.logo{width:43px;height:43px;filter:drop-shadow(0 0 9px #79ff6b66);flex:none}
+.brand small{display:block;color:#718778;font:9px Consolas,monospace;letter-spacing:3px;margin-top:4px;direction:ltr}
+.header-actions{display:flex;align-items:center;gap:10px}
+.settings-btn,.icon-btn{border:1px solid #34513a;background:#101c13;color:var(--mint);padding:10px 15px;border-radius:8px;font:12px Tahoma;cursor:pointer;transition:.2s}
+.settings-btn:hover,.icon-btn:hover{border-color:var(--green);box-shadow:0 0 18px #76ff6020}
+main{width:min(780px,calc(100% - 28px));margin:0 auto;padding:clamp(34px,8vh,78px) 0 55px}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:9px;color:#8aa08e;font:10px Consolas,monospace;letter-spacing:2px;direction:ltr}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{text-align:center;font-size:clamp(27px,6vw,42px);letter-spacing:4px;margin:17px 0 9px;color:#edffea;text-shadow:0 0 28px #79ff6b20}
+.subtitle{text-align:center;color:#8a9b8c;font-size:12px;line-height:2;margin:0 auto 34px;max-width:480px}
+.panel{border:1px solid #2a4030;border-radius:15px;background:linear-gradient(145deg,#111b14eF,#09100bF2);box-shadow:0 18px 65px #0008,0 0 35px #6fff6810;overflow:hidden}
+.panel-head{padding:17px 20px;border-bottom:1px solid #26392a;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel-head strong{font-size:14px;color:var(--mint)}
+.panel-head span{font:9px Consolas,monospace;color:#718876;direction:ltr}
+.panel-body{padding:clamp(17px,4vw,28px)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;color:#a6b8a8}
+input,textarea{width:100%;border:1px solid #304735;background:#080f0a;color:#edffea;border-radius:8px;padding:14px 13px;font:13px Tahoma;outline:none;transition:.2s}
+input::placeholder,textarea::placeholder{color:#5d7061}
+input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #8cff7512}
+.actions{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.primary{border:0;background:linear-gradient(110deg,#8cff75,#b3ffa0);color:#081009;padding:14px 22px;border-radius:8px;font: bold 13px Tahoma;cursor:pointer;box-shadow:0 5px 25px #83ff6526;transition:.2s}
+.primary:hover{transform:translateY(-1px);box-shadow:0 8px 30px #83ff6540}
+.secondary{border:1px solid #34513a;background:#101b13;color:#b9d6b7;padding:13px 17px;border-radius:8px;font:12px Tahoma;cursor:pointer}
+.hint{font-size:10px;color:#718273;line-height:1.9;margin:15px 0 0}
+.process{display:none;position:relative;isolation:isolate;overflow:hidden;margin-top:19px;padding:17px;border:1px solid #35563a;border-radius:11px;background:radial-gradient(ellipse at 82% 0%,#18351e88,transparent 48%),linear-gradient(135deg,#071009,#050a07 72%);box-shadow:inset 0 0 32px #65ff7410,0 0 24px #70ff6810}
+.process.show{display:block;animation:appear .25s ease}
+.process:before{content:"";position:absolute;z-index:-1;inset:-70% -20%;pointer-events:none;background:linear-gradient(180deg,transparent 44%,#8cff7518 49%,#baffaa55 50%,#8cff7518 51%,transparent 56%);transform:translateY(-55%);opacity:0}
+.process.show:before{opacity:1;animation:deepScan 3.2s linear infinite}
+.process:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#8cff7512 1px,transparent 1px),linear-gradient(90deg,#8cff7512 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)}
+@keyframes deepScan{0%{transform:translateY(-55%)}100%{transform:translateY(55%)}}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scan-hud{display:flex;align-items:center;gap:14px;min-height:92px;margin-bottom:14px;padding:8px 12px;border:1px solid #29432e;border-radius:8px;background:linear-gradient(90deg,#0b160d,#0b160d99);direction:ltr}
+.scan-visual{position:relative;width:76px;height:76px;flex:none;border:1px solid #477b49;border-radius:50%;background:radial-gradient(circle,#8cff751c 0 2px,transparent 3px),linear-gradient(90deg,transparent 49%,#8cff7533 50%,transparent 51%),linear-gradient(transparent 49%,#8cff7533 50%,transparent 51%);box-shadow:0 0 18px #76ff6520,inset 0 0 16px #76ff6518}
+.scan-visual:before,.scan-visual:after{content:"";position:absolute;border:1px solid #5b9c5e66;border-radius:50%;inset:10px}
+.scan-visual:after{inset:22px}
+.scan-sweep{position:absolute;inset:3px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,#9cff7d88 86%,transparent 88%);animation:radarSpin 2.4s linear infinite}
+.scan-core{position:absolute;width:7px;height:7px;left:calc(50% - 3.5px);top:calc(50% - 3.5px);border-radius:50%;background:#caffb7;box-shadow:0 0 12px #9cff7d;animation:corePulse 1s ease-in-out infinite alternate}
+.scan-point{position:absolute;width:5px;height:5px;border-radius:50%;background:#baff9b;box-shadow:0 0 9px #8cff75;animation:pointBlink 1.3s infinite}
+.scan-point.p1{left:18px;top:21px}.scan-point.p2{right:13px;top:37px;animation-delay:.4s}.scan-point.p3{left:34px;bottom:10px;animation-delay:.8s}
+@keyframes radarSpin{to{transform:rotate(360deg)}}@keyframes corePulse{to{transform:scale(1.8);opacity:.55}}@keyframes pointBlink{50%{opacity:.15;transform:scale(.6)}}
+.scan-meta{min-width:0;display:flex;flex-direction:column;gap:7px}
+.scan-meta strong{font:11px Consolas,monospace;color:#b9ffad;letter-spacing:1.5px}
+.scan-meta span{font:9px Consolas,monospace;color:#718d75;letter-spacing:1px}
+.scan-meta .scan-status{color:#8cff75}
+.process-top{display:flex;justify-content:space-between;align-items:center;color:var(--green);font:10px Consolas,monospace;direction:ltr}
+.track{height:5px;border-radius:8px;background:#1a2a1c;margin:13px 0;overflow:hidden;box-shadow:0 0 0 1px #8cff7510}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#4ccf54,#b7ff9a);box-shadow:0 0 14px #83ff75;transition:width .22s;position:relative}
+.bar:after{content:"";position:absolute;right:0;top:-3px;width:20px;height:11px;background:#e0ffd4;filter:blur(5px);box-shadow:0 0 12px #baffaa}
+.logs{position:relative;min-height:65px;color:#9bb99c;font:11px/2 Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap;text-shadow:0 0 8px #8cff7525}
+.result{display:none;margin-top:16px;border:1px solid #47704a;border-radius:10px;background:linear-gradient(145deg,#14251a,#0a120c);overflow:hidden}
+.result.show{display:block;animation:appear .3s ease}
+.result-head{padding:13px 15px;border-bottom:1px solid #2b4930;display:flex;justify-content:space-between;align-items:center}
+.result-head strong{font-size:12px;color:var(--green)}
+.result-head span{font:9px Consolas,monospace;color:#819b83;direction:ltr}
+.result-content{padding:17px;font-size:13px;line-height:2.1;white-space:pre-wrap;overflow-wrap:anywhere;color:#e3f3e1;min-height:65px}
+.copy{margin:0 15px 15px;border:1px solid #3c6340;background:#142719;color:#baffae;border-radius:7px;padding:9px 14px;font:11px Tahoma;cursor:pointer}
+footer{text-align:center;margin-top:23px;color:#4f6253;font:9px Consolas,monospace;letter-spacing:2px;direction:ltr}
+.overlay{display:none;position:fixed;inset:0;z-index:10;background:#020603d9;backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:14px}
+.overlay.open{display:flex;animation:appear .18s}
+.dialog{width:min(620px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#111b14,#080e0a);border:1px solid #3a5540;border-radius:13px;box-shadow:0 20px 80px #000c}
+.dialog-head{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #293d2d}
+.dialog-head strong{color:var(--mint);font-size:14px}
+.close{border:1px solid #344537;background:#142018;color:#b6c3b7;border-radius:7px;padding:8px 12px;cursor:pointer;font:11px Tahoma}
+.dialog-body{padding:18px}
+textarea{min-height:210px;resize:vertical;line-height:2}
+.dialog-actions{display:flex;gap:9px;margin-top:13px;align-items:center}
+.toast{position:fixed;z-index:20;bottom:22px;left:50%;transform:translateX(-50%);background:#17301c;color:#d4ffd0;border:1px solid #527d4b;padding:11px 17px;border-radius:8px;font-size:11px;display:none;box-shadow:0 8px 30px #0008;white-space:nowrap}
+@media(max-width:540px){header{height:68px;padding:0 13px}.brand{font-size:16px;gap:9px}.logo{width:37px;height:37px}.settings-btn{padding:9px 11px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}main{padding-top:45px}.subtitle{margin-bottom:24px}.panel-body{padding:16px}.panel-head{padding:14px 16px}}
+
+/* Active analysis theme: black + red */
+body.analysis-mode{
+  --green:#ff555d;
+  --mint:#ffc0c3;
+  --line:#51272b;
+  background:radial-gradient(ellipse at 50% -20%,#351316 0%,#12090b 42%,#060506 100%);
+}
+body.analysis-mode:before{
+  opacity:.15;
+  background-image:linear-gradient(#ff515b20 1px,transparent 1px),linear-gradient(90deg,#ff515b20 1px,transparent 1px);
+}
+body.analysis-mode:after{background:linear-gradient(transparent 50%,#ff515b09 50%)}
+body.analysis-mode header{border-bottom-color:#51272b;background:#10090beF}
+body.analysis-mode .brand{color:#ffc0c3}
+body.analysis-mode .logo{filter:drop-shadow(0 0 9px #ff515b77) hue-rotate(115deg)}
+body.analysis-mode .settings-btn,body.analysis-mode .icon-btn,
+body.analysis-mode .secondary{border-color:#633238;background:#211013;color:#ffc0c3}
+body.analysis-mode .panel{border-color:#51272b}
+body.analysis-mode .panel-head{border-bottom-color:#51272b}
+body.analysis-mode .panel-head strong{color:#ffc0c3}
+body.analysis-mode input,body.analysis-mode textarea{border-color:#593036}
+body.analysis-mode input:focus,body.analysis-mode textarea:focus{border-color:#ff555d;box-shadow:0 0 0 3px #ff555d20}
+body.analysis-mode .primary{background:linear-gradient(110deg,#ff555d,#ff9a9f);color:#160709;box-shadow:0 5px 25px #ff555d35}
+body.analysis-mode .primary:hover{box-shadow:0 8px 30px #ff555d55}
+body.analysis-mode .process{border-color:#69343a;background:radial-gradient(ellipse at 82% 0%,#42191f99,transparent 48%),linear-gradient(135deg,#100709,#080506 72%);box-shadow:inset 0 0 32px #ff515b18,0 0 24px #ff515b18}
+body.analysis-mode .process:before{background:linear-gradient(180deg,transparent 44%,#ff555d22 49%,#ffb0b455 50%,#ff555d22 51%,transparent 56%)}
+body.analysis-mode .process:after{background-image:linear-gradient(#ff555d15 1px,transparent 1px),linear-gradient(90deg,#ff555d15 1px,transparent 1px)}
+body.analysis-mode .scan-hud{border-color:#633238;background:linear-gradient(90deg,#1b0c0f,#1b0c0f99)}
+body.analysis-mode .scan-visual{border-color:#a34a50;background:radial-gradient(circle,#ff555d22 0 2px,transparent 3px),linear-gradient(90deg,transparent 49%,#ff555d44 50%,transparent 51%),linear-gradient(transparent 49%,#ff555d44 50%,transparent 51%);box-shadow:0 0 18px #ff555d28,inset 0 0 16px #ff555d22}
+body.analysis-mode .scan-visual:before,body.analysis-mode .scan-visual:after{border-color:#ff777766}
+body.analysis-mode .scan-sweep{background:conic-gradient(from 0deg,transparent 0 72%,#ff858b99 86%,transparent 88%)}
+body.analysis-mode .scan-core,body.analysis-mode .scan-point{background:#ffc0c3;box-shadow:0 0 12px #ff555d}
+body.analysis-mode .scan-meta strong,body.analysis-mode .scan-meta .scan-status,
+body.analysis-mode .process-top{color:#ff777d}
+body.analysis-mode .track{background:#32171b;box-shadow:0 0 0 1px #ff555d20}
+body.analysis-mode .bar{background:linear-gradient(90deg,#d92f3b,#ffb0b4);box-shadow:0 0 14px #ff555d}
+body.analysis-mode .bar:after{background:#ffe0e1;box-shadow:0 0 12px #ffb0b4}
+body.analysis-mode .logs{color:#d39a9d;text-shadow:0 0 8px #ff555d35}
+body.analysis-mode .result{border-color:#793b42;background:linear-gradient(145deg,#291216,#10090b)}
+body.analysis-mode .result-head{border-bottom-color:#633238}
+body.analysis-mode .result-head strong{color:#ff777d}
+body.analysis-mode .copy{border-color:#793b42;background:#2a1216;color:#ffc0c3}
+body.analysis-mode footer a{color:#ff777d!important}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-label="MH INFX emblem">
+      <path d="M50 4 91 27 91 73 50 96 9 73 9 27Z" fill="#0b160e" stroke="#8cff75" stroke-width="2.5"/>
+      <path d="M50 13 81 31 81 68 50 87 19 68 19 31Z" fill="none" stroke="#4b9d50" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <path d="M50 20 69 37 63 63 50 78 37 63 31 37Z" fill="#8cff75" opacity=".12" stroke="#a8ff98" stroke-width="2"/>
+      <path d="M25 50 42 34 50 43 58 34 75 50 58 66 50 57 42 66Z" fill="none" stroke="#baffaa" stroke-width="3" stroke-linejoin="bevel"/>
+      <path d="M50 37 58 50 50 63 42 50Z" fill="#8cff75"/>
+      <circle cx="50" cy="50" r="5" fill="#071009" stroke="#d3ffc8" stroke-width="2"/>
+      <path d="M5 50h14M81 50h14M50 4v12M50 84v12" stroke="#8cff75" stroke-width="2"/>
+    </svg>
+    <div>MH INFX<small>INTELLIGENCE INTERFACE</small></div>
+  </div>
+  <div class="header-actions">
+    <button class="settings-btn" onclick="openSettings()">تنظیمات ⚙</button>
+  </div>
+</header>
+
+<main>
+  <div class="eyebrow"><i class="live-dot"></i> LOCAL QUERY INTERFACE <i class="live-dot"></i></div>
+  <h1>اطلاعات کل</h1>
+  <p class="subtitle">شناسه موردنظر را وارد کن و فرایند بررسی را آغاز کن.</p>
+
+  <section class="panel">
+    <div class="panel-head"><strong>جستجوی اطلاعات</strong><span>MH / MASTER RECORD</span></div>
+    <div class="panel-body">
+      <div class="fields">
+        <div class="field"><label for="firstName">نام</label><input id="firstName" autocomplete="off" placeholder="نام"></div>
+        <div class="field"><label for="lastName">نام خانوادگی</label><input id="lastName" autocomplete="off" placeholder="نام خانوادگی"></div>
+        <div class="field full"><label for="identifier">شماره تلفن یا آیدی</label><input id="identifier" autocomplete="off" placeholder="شماره تلفن / آیدی"></div>
+      </div>
+      <div class="actions">
+        <button class="primary" onclick="startSearch()">⟵ شروع تحلیل</button>
+        <button class="secondary" onclick="resetSearch()">پاک کردن</button>
+      </div>
+      <p class="hint">اطلاعات تو مشت توست😎🔥</p>
+      <div class="process" id="process">
+        <div class="scan-hud">
+          <div class="scan-visual"><i class="scan-sweep"></i><i class="scan-core"></i><i class="scan-point p1"></i><i class="scan-point p2"></i><i class="scan-point p3"></i></div>
+          <div class="scan-meta"><strong>MASTER RECORD // DEEP SCAN</strong><span>IDENTITY TRACE · DATA NODE MAPPING</span><span class="scan-status">● SCANNER ACTIVE</span></div>
+        </div>
+        <div class="process-top"><span id="processState">INITIALIZING QUERY...</span><span id="percent">00%</span></div>
+        <div class="track"><div class="bar" id="bar"></div></div>
+        <div class="logs" id="logs"></div>
+      </div>
+      <div class="result" id="result">
+        <div class="result-head"><strong id="resultTitle">پرونده اطلاعات</strong><span id="recordId">RECORD / READY</span></div>
+        <div class="result-content" id="resultContent"></div>
+        <button class="copy" onclick="copyResult()">کپی متن نتیجه</button>
+      </div>
+    </div>
+  </section>
+  <footer>DEVELOPED BY · <a href="https://t.me/unseenvx" target="_blank" rel="noopener" style="color:#8cff75;text-decoration:none;letter-spacing:1px">@unseenvx</a></footer>
+</main>
+
+<div class="overlay" id="settingsOverlay" onclick="outsideClose(event)">
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="dialog-head"><strong id="settingsTitle">تنظیمات پایگاه اطلاعات</strong><button class="close" onclick="closeSettings()">بستن ×</button></div>
+    <div class="dialog-body">
+      <div class="field"><label for="customTitle">عنوان نتیجه</label><input id="customTitle" placeholder="مثلاً پرونده اطلاعات"></div>
+      <div class="field" style="margin-top:14px"><label for="customText">متنی که باید در بخش اطلاعات کل نمایش داده شود</label><textarea id="customText" placeholder="متن دلخواهت را اینجا وارد کن..."></textarea></div>
+      <div class="dialog-actions"><button class="primary" onclick="saveSettings()">ذخیره تنظیمات</button><button class="secondary" onclick="closeSettings()">انصراف</button></div>
+      <p class="hint">متن واردشده در همین مرورگر ذخیره می‌شود و بعد از جستجو در بخش نتیجه نمایش داده خواهد شد.</p>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let settings={title:'',text:''},timer=null,toastTimer=null;
+try{settings=Object.assign(settings,JSON.parse(localStorage.getItem('mhinfx_master')||'{}'))}catch(e){}
+function openSettings(){$('customTitle').value=settings.title||'';$('customText').value=settings.text||'';$('settingsOverlay').classList.add('open');document.body.style.overflow='hidden'}
+function closeSettings(){$('settingsOverlay').classList.remove('open');document.body.style.overflow=''}
+function outsideClose(e){if(e.target===$('settingsOverlay'))closeSettings()}
+function saveSettings(){settings.title=$('customTitle').value.trim();settings.text=$('customText').value;localStorage.setItem('mhinfx_master',JSON.stringify(settings));closeSettings();toast('تنظیمات با موفقیت ذخیره شد.')}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2300)}
+function resetSearch(){['firstName','lastName','identifier'].forEach(id=>$(id).value='');$('process').classList.remove('show');$('result').classList.remove('show');if(timer)clearInterval(timer)}
+function startSearch(){
+ const first=$('firstName').value.trim(),last=$('lastName').value.trim(),identifier=$('identifier').value.trim();
+ if(!first&&!last&&!identifier){toast('نام، نام خانوادگی یا شماره/آیدی را وارد کن.');return}
+ if(timer)clearInterval(timer);
+ document.body.classList.add('analysis-mode');
+ $('result').classList.remove('show');$('process').classList.add('show');$('bar').style.width='0%';$('percent').textContent='00%';$('logs').textContent='';$('processState').textContent='QUERY IN PROGRESS';
+ const steps=['INITIALIZING QUERY ENGINE...','PARSING PROVIDED IDENTIFIER...','CHECKING LOCAL MASTER RECORD...','RETRIEVING CONFIGURED CONTENT...','PREPARING DISPLAY OUTPUT...'];
+ let i=0;
+ timer=setInterval(()=>{
+   const pct=Math.round((i+1)/steps.length*100);
+   $('bar').style.width=pct+'%';$('percent').textContent=String(pct).padStart(2,'0')+'%';
+   $('logs').textContent+='> '+steps[i]+'\n';i++;
+   if(i>=steps.length){clearInterval(timer);timer=null;$('processState').textContent='PROCESS COMPLETE';showResult(first,last,identifier)}
+ },650);
+}
+function showResult(first,last,identifier){
+ const supplied=[first,last,identifier].filter(Boolean).join(' ');
+ $('resultTitle').textContent=settings.title||'پرونده اطلاعات';
+ $('recordId').textContent='QUERY / '+(identifier?'ID MATCH':'NAME QUERY');
+ $('resultContent').textContent=settings.text||'هنوز متنی در تنظیمات وارد نشده است. از دکمه تنظیمات، متن نتیجه را ثبت کن.';
+ $('result').classList.add('show');
+}
+function copyResult(){const text=$('resultContent').textContent;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>toast('متن نتیجه کپی شد.')).catch(()=>toast('کپی خودکار در دسترس نیست.'))}else toast('مرورگر اجازه کپی خودکار نمی‌دهد.')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings();if(e.key==='Enter'&&$('settingsOverlay').classList.contains('open')===false)startSearch()});
+</script>
+</body>
+</html>
